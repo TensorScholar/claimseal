@@ -3,8 +3,8 @@ import json
 from collections.abc import Iterable
 from datetime import UTC, datetime
 
-from trustflow.domain.errors import IntegrityError
-from trustflow.domain.models import AuditEvent
+from claimseal.domain.errors import IntegrityError
+from claimseal.domain.models import AuditEvent
 
 
 def canonical_json(value: object) -> str:

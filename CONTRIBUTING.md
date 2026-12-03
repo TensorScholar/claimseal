@@ -1,6 +1,6 @@
 # Contributing
 
-TrustFlow is maintainer-led. Contributions should preserve its evidence-first and fail-closed design rather than broaden scope by default.
+ClaimSeal is maintainer-led. Contributions should preserve its evidence-first and fail-closed design rather than broaden scope by default.
 
 ## Development setup
 
@@ -15,15 +15,15 @@ Run the local quality gates before opening a pull request:
 ```bash
 ruff format --check .
 ruff check .
-mypy src/trustflow
+mypy src/claimseal
 python scripts/check_architecture.py
 python scripts/security_scan.py
 python scripts/secret_scan.py
 python scripts/generate_schemas.py
 git diff --exit-code -- schemas
 python scripts/check_contract.py
-pytest --cov=trustflow --cov-branch
-trustflow demo
+pytest --cov=claimseal --cov-branch
+claimseal demo
 python -m pip_audit
 ```
 
@@ -43,7 +43,7 @@ Do not weaken review gates, archive-safety checks, formula neutralization, path 
 
 ## Architecture changes
 
-TrustFlow uses a modular-monolith architecture with hexagonal boundaries. Large changes to dependency direction, persistence boundaries, parser/export contracts, or deployment shape should add or update an ADR under `docs/adr/`.
+ClaimSeal uses a modular-monolith architecture with hexagonal boundaries. Large changes to dependency direction, persistence boundaries, parser/export contracts, or deployment shape should add or update an ADR under `docs/adr/`.
 
 ## Release discipline
 

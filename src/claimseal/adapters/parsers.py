@@ -14,10 +14,10 @@ from openpyxl import load_workbook
 from openpyxl.worksheet.worksheet import Worksheet
 from pypdf import PdfReader
 
-from trustflow.adapters.safety import file_sha256, inspect_document
-from trustflow.domain.classification import classify_sensitivity
-from trustflow.domain.errors import InvalidQuestionnaireError, UnsupportedFormatError
-from trustflow.domain.models import (
+from claimseal.adapters.safety import file_sha256, inspect_document
+from claimseal.domain.classification import classify_sensitivity
+from claimseal.domain.errors import InvalidQuestionnaireError, UnsupportedFormatError
+from claimseal.domain.models import (
     DocumentFormat,
     PolicySettings,
     Question,

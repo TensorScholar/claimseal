@@ -24,7 +24,7 @@ def validate_release(tag: str | None, *, require_main_tip: bool) -> str:
     if tag is not None and tag != expected:
         raise SystemExit(f"tag mismatch: expected {expected}, got {tag}")
 
-    version_file = Path("src/trustflow/_version.py").read_text(encoding="utf-8")
+    version_file = Path("src/claimseal/_version.py").read_text(encoding="utf-8")
     match = re.search(r'__version__\s*=\s*"([^"]+)"', version_file)
     if match is None or match.group(1) != version:
         raise SystemExit("package version does not match pyproject.toml")

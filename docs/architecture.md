@@ -1,6 +1,6 @@
 # Architecture
 
-TrustFlow is a modular monolith with hexagonal boundaries and a functional-core / imperative-shell bias.
+ClaimSeal is a modular monolith with hexagonal boundaries and a functional-core / imperative-shell bias.
 
 ```text
 CLI / optional API
@@ -49,7 +49,7 @@ SQLite implements the unit of work with one database transaction; the in-memory 
 
 ### External evidence source
 
-The first external evidence adapter is intentionally concrete rather than a generic connector abstraction. `GitHubEvidenceSource` resolves one explicit GitHub ref to an immutable repository commit, fetches one explicit UTF-8 file at that commit, derives file-level revision/freshness from the latest commit that touched that exact path, and returns a `SourceDocument`. The CLI then submits that ordinary domain object through the existing `TrustFlowService.ingest_source` path.
+The first external evidence adapter is intentionally concrete rather than a generic connector abstraction. `GitHubEvidenceSource` resolves one explicit GitHub ref to an immutable repository commit, fetches one explicit UTF-8 file at that commit, derives file-level revision/freshness from the latest commit that touched that exact path, and returns a `SourceDocument`. The CLI then submits that ordinary domain object through the existing `ClaimSealService.ingest_source` path.
 
 The adapter has no authority to approve claims, search repositories, write GitHub state, bypass source approval, or bypass evidence/review/export policy. Its HTTP dependency is isolated behind the optional `github` package extra.
 

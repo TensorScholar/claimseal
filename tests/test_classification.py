@@ -1,7 +1,7 @@
 import pytest
 
-from trustflow.domain.classification import classify_sensitivity
-from trustflow.domain.models import QuestionSensitivity
+from claimseal.domain.classification import classify_sensitivity
+from claimseal.domain.models import QuestionSensitivity
 
 
 @pytest.mark.parametrize(

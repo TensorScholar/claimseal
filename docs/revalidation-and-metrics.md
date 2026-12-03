@@ -1,6 +1,6 @@
 # Source-change revalidation and governance metrics
 
-TrustFlow treats external claims as governed snapshots, not reusable prose detached from their evidence state.
+ClaimSeal treats external claims as governed snapshots, not reusable prose detached from their evidence state.
 
 ## Revalidation contract
 
@@ -17,7 +17,7 @@ TrustFlow treats external claims as governed snapshots, not reusable prose detac
 
 A prior review is therefore historical evidence, not a transferable approval. Its digest no longer matches the revalidated answer and export remains blocked until the current draft satisfies governance again.
 
-If a source-changed answer would otherwise become `answered` automatically, TrustFlow deliberately promotes it to `review_required` and records `source_change_revalidation`. Source change must not silently release a new external assertion.
+If a source-changed answer would otherwise become `answered` automatically, ClaimSeal deliberately promotes it to `review_required` and records `source_change_revalidation`. Source change must not silently release a new external assertion.
 
 A successful review also rechecks current evidence before recording approval. If evidence changed between drafting/revalidation and the review action, the review fails rather than creating an approval state that export would immediately invalidate.
 
@@ -25,7 +25,7 @@ A `stale` answer is different from an ordinary reviewable answer. Human approval
 
 ## Human-edit boundary
 
-TrustFlow does not claim semantic verification of arbitrary reviewer-written prose. Allowing unconstrained `edited` text would let a human silently broaden a claim beyond the evidence while retaining the original evidence lineage.
+ClaimSeal does not claim semantic verification of arbitrary reviewer-written prose. Allowing unconstrained `edited` text would let a human silently broaden a claim beyond the evidence while retaining the original evidence lineage.
 
 The pre-1.0 fail-closed rule is therefore narrow: an `edited` final claim must match, modulo case and whitespace, one **complete retained evidence excerpt**. A reviewer may select another evidence-backed wording from the retained evidence set, but cannot add prose or trim qualifiers from an excerpt and still inherit the existing governance binding.
 
@@ -36,22 +36,22 @@ The pre-1.0 fail-closed rule is therefore narrow: an `edited` final claim must m
 Inspect current source impact:
 
 ```bash
-trustflow impact-scan trustflow.db
+claimseal impact-scan claimseal.db
 ```
 
 Revalidate every currently impacted answer in one questionnaire:
 
 ```bash
-trustflow revalidate \
-  --database trustflow.db \
+claimseal revalidate \
+  --database claimseal.db \
   <questionnaire-id>
 ```
 
 Limit revalidation to impact caused by one source:
 
 ```bash
-trustflow revalidate \
-  --database trustflow.db \
+claimseal revalidate \
+  --database claimseal.db \
   --source-id security-policy \
   <questionnaire-id>
 ```
@@ -59,8 +59,8 @@ trustflow revalidate \
 Inspect the governance scorecard:
 
 ```bash
-trustflow governance-metrics \
-  --database trustflow.db \
+claimseal governance-metrics \
+  --database claimseal.db \
   <questionnaire-id>
 ```
 
@@ -68,7 +68,7 @@ The optional local API exposes equivalent `POST /questionnaires/{id}/revalidate`
 
 ## Governance scorecard semantics
 
-The scorecard is descriptive operational telemetry calculated from persisted TrustFlow state. It is not a benchmark, ROI claim, SLA, model-quality claim or external validation result.
+The scorecard is descriptive operational telemetry calculated from persisted ClaimSeal state. It is not a benchmark, ROI claim, SLA, model-quality claim or external validation result.
 
 | Metric | Meaning |
 | --- | --- |
@@ -95,7 +95,7 @@ The scorecard is descriptive operational telemetry calculated from persisted Tru
 
 ## What this does not claim
 
-- Revalidation does not determine business materiality of a source change beyond the deterministic invalidation rules already encoded by TrustFlow.
+- Revalidation does not determine business materiality of a source change beyond the deterministic invalidation rules already encoded by ClaimSeal.
 - A human review does not repair expired, revoked or otherwise invalid evidence.
 - The evidence-bound edit rule does not provide general semantic entailment or free-form rewriting.
 - Turnaround metrics do not prove labor savings without a prospective baseline and independent real workflow data.

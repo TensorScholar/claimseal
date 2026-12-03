@@ -3,7 +3,7 @@
 quality:
 	ruff format --check .
 	ruff check .
-	mypy src/trustflow
+	mypy src/claimseal
 
 security:
 	python scripts/check_architecture.py
@@ -11,10 +11,10 @@ security:
 	python scripts/secret_scan.py
 
 test:
-	pytest --cov=trustflow --cov-branch --cov-report=term-missing
+	pytest --cov=claimseal --cov-branch --cov-report=term-missing
 
 demo:
-	trustflow demo
+	claimseal demo
 
 build:
 	python -m build

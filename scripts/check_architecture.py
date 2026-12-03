@@ -1,8 +1,8 @@
 from pathlib import Path
 
 FORBIDDEN = {
-    "src/trustflow/domain": ("fastapi", "sqlite3", "openpyxl", "docx", "pypdf", "typer"),
-    "src/trustflow/application": ("fastapi", "openpyxl", "docx", "pypdf", "typer"),
+    "src/claimseal/domain": ("fastapi", "sqlite3", "openpyxl", "docx", "pypdf", "typer"),
+    "src/claimseal/application": ("fastapi", "openpyxl", "docx", "pypdf", "typer"),
 }
 
 violations = []

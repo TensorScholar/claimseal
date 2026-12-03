@@ -2,13 +2,13 @@ import zipfile
 
 import pytest
 
-from trustflow.adapters.safety import (
+from claimseal.adapters.safety import (
     detect_format,
     inspect_document,
     neutralize_spreadsheet_formula,
 )
-from trustflow.domain.errors import UnsafeDocumentError
-from trustflow.domain.models import DocumentFormat, PolicySettings
+from claimseal.domain.errors import UnsafeDocumentError
+from claimseal.domain.models import DocumentFormat, PolicySettings
 
 
 def test_formula_neutralization() -> None:

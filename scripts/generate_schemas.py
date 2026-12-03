@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 
-from trustflow.domain.models import DraftAnswer, Questionnaire, ReviewDecision, SourceDocument
+from claimseal.domain.models import DraftAnswer, Questionnaire, ReviewDecision, SourceDocument
 
 target = Path("schemas")
 target.mkdir(exist_ok=True)

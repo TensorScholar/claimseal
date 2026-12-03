@@ -3,9 +3,9 @@ from datetime import UTC, datetime, timedelta
 
 import pytest
 
-from trustflow.domain.errors import InvalidTransitionError
-from trustflow.domain.models import AnswerStatus, ReviewState, SourceDocument
-from trustflow.domain.review import answer_state_digest
+from claimseal.domain.errors import InvalidTransitionError
+from claimseal.domain.models import AnswerStatus, ReviewState, SourceDocument
+from claimseal.domain.review import answer_state_digest
 
 
 def _questionnaire(tmp_path, question: str):

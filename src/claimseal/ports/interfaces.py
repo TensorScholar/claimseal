@@ -4,7 +4,7 @@ from contextlib import AbstractContextManager
 from pathlib import Path
 from typing import Protocol
 
-from trustflow.domain.models import (
+from claimseal.domain.models import (
     AuditEvent,
     DraftAnswer,
     ExportResult,

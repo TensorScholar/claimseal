@@ -481,7 +481,7 @@ def main() -> None:
     )
     evidence = {
         "schema_version": 1,
-        "project": "trustflow",
+        "project": "claimseal",
         "version": version,
         "expected_tag": expected_tag,
         "release_mode": "tag" if args.tag is not None else "dry-run",

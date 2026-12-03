@@ -3,8 +3,8 @@ from datetime import UTC, datetime
 
 import pytest
 
-from trustflow.domain.errors import InvalidTransitionError
-from trustflow.domain.models import ReviewState, SourceDocument
+from claimseal.domain.errors import InvalidTransitionError
+from claimseal.domain.models import ReviewState, SourceDocument
 
 
 def _questionnaire(tmp_path):

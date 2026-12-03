@@ -6,7 +6,7 @@ import hashlib
 import json
 from datetime import UTC, datetime
 
-from trustflow.domain.models import Evidence, PolicySettings, SourceDocument
+from claimseal.domain.models import Evidence, PolicySettings, SourceDocument
 
 _MISSING_DIGEST = "0" * 64
 

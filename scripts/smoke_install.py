@@ -1,5 +1,5 @@
-from trustflow import __version__
-from trustflow.demo import run_demo
+from claimseal import __version__
+from claimseal.demo import run_demo
 
 assert __version__ == "0.1.0rc2"
 result = run_demo()

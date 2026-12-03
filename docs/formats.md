@@ -1,6 +1,6 @@
 # Format support
 
-TrustFlow fingerprints the exact questionnaire bytes at import. Export fails closed if the source
+ClaimSeal fingerprints the exact questionnaire bytes at import. Export fails closed if the source
 file is missing, has changed since import, lacks a recorded fingerprint, or if the requested
 output path already exists. This keeps recorded question locations bound to the exact source
 artifact that was parsed.
@@ -10,7 +10,7 @@ artifact that was parsed.
 Questions are visible cells ending in `?`; questions on hidden sheets, hidden rows, or hidden
 columns are rejected rather than silently processed. Answers are written to the first writable
 cell immediately to the right of the question or, for a merged question range, immediately to
-the right of that merged range. TrustFlow refuses to overwrite an occupied or merged answer
+the right of that merged range. ClaimSeal refuses to overwrite an occupied or merged answer
 target. Workbook formulas and macros are not executed. `.xlsm` is not accepted. Formula-like
 answer text is prefixed with an apostrophe, including when dangerous prefixes follow leading
 whitespace.

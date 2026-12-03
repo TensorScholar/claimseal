@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 from collections.abc import Iterable
 
-from trustflow.domain.models import ApplicabilityScope, Evidence
+from claimseal.domain.models import ApplicabilityScope, Evidence
 
 _SCOPE_SEPARATOR = re.compile(r"[^a-z0-9]+")
 _SCOPE_NOISE = frozenset({"a", "an", "that", "the", "this"})

@@ -6,7 +6,7 @@ import hashlib
 import json
 import re
 
-from trustflow.domain.models import DraftAnswer, ReviewDecision, ReviewState
+from claimseal.domain.models import DraftAnswer, ReviewDecision, ReviewState
 
 MISSING_ANSWER_DIGEST = "0" * 64
 _WHITESPACE = re.compile(r"\s+")
@@ -30,7 +30,7 @@ def _normalized_claim_text(value: str) -> str:
 def edited_text_support_error(answer: DraftAnswer, final_text: str) -> str | None:
     """Fail closed when a human edit is not bound verbatim to retained evidence.
 
-    Pre-1.0 TrustFlow does not claim semantic verification of arbitrary human prose. An edited
+    Pre-1.0 ClaimSeal does not claim semantic verification of arbitrary human prose. An edited
     external claim must therefore correspond, modulo case/whitespace, to one complete retained
     evidence excerpt. This permits selecting a different evidence-backed wording without allowing
     an edit to silently add or remove qualifiers from the source text.

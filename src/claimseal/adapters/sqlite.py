@@ -9,9 +9,9 @@ from typing import TypeVar
 
 from pydantic import BaseModel
 
-from trustflow.domain.audit import make_event
-from trustflow.domain.errors import InvalidTransitionError
-from trustflow.domain.models import (
+from claimseal.domain.audit import make_event
+from claimseal.domain.errors import InvalidTransitionError
+from claimseal.domain.models import (
     AuditEvent,
     DraftAnswer,
     Questionnaire,

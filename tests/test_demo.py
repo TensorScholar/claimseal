@@ -1,4 +1,4 @@
-from trustflow.demo import run_demo
+from claimseal.demo import run_demo
 
 
 def test_demo() -> None:

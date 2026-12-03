@@ -1,7 +1,7 @@
 import pytest
 
-from trustflow.domain.audit import make_event, verify_chain
-from trustflow.domain.errors import IntegrityError
+from claimseal.domain.audit import make_event, verify_chain
+from claimseal.domain.errors import IntegrityError
 
 
 def test_audit_chain() -> None:

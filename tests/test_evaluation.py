@@ -1,8 +1,8 @@
 import pytest
 
-from trustflow.application.evaluation import evaluate_adversarial_cases
-from trustflow.domain.errors import InvalidTransitionError
-from trustflow.domain.models import (
+from claimseal.application.evaluation import evaluate_adversarial_cases
+from claimseal.domain.errors import InvalidTransitionError
+from claimseal.domain.models import (
     AnswerStatus,
     DocumentFormat,
     EvaluationCase,
@@ -11,7 +11,7 @@ from trustflow.domain.models import (
     QuestionLocation,
     QuestionSensitivity,
 )
-from trustflow.evaluation import (
+from claimseal.evaluation import (
     adversarial_report_violations,
     load_adversarial_corpus,
     run_adversarial_corpus,

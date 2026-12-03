@@ -50,15 +50,15 @@ jobs:
           RELEASE_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
       - run: ruff format --check .
       - run: ruff check .
-      - run: mypy src/trustflow
+      - run: mypy src/claimseal
       - run: python scripts/check_architecture.py
       - run: python scripts/security_scan.py
       - run: python scripts/secret_scan.py
       - run: python scripts/generate_schemas.py
       - run: git diff --exit-code -- schemas
       - run: python scripts/check_contract.py
-      - run: pytest --cov=trustflow --cov-branch
-      - run: trustflow demo
+      - run: pytest --cov=claimseal --cov-branch
+      - run: claimseal demo
       - run: python -m pip_audit
 
   github-evidence-smoke:

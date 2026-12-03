@@ -3,7 +3,7 @@ from __future__ import annotations
 import os
 import re
 
-from trustflow.adapters.github_source import GitHubEvidenceSource
+from claimseal.adapters.github_source import GitHubEvidenceSource
 
 _GIT_SHA = re.compile(r"^(?:[0-9a-f]{40}|[0-9a-f]{64})$")
 
@@ -26,7 +26,7 @@ def main() -> None:
             path="SECURITY.md",
             ref=commit_sha,
             identifier="ci-github-security-policy",
-            title="TrustFlow SECURITY.md",
+            title="ClaimSeal SECURITY.md",
             evidence_owner="maintainers",
         )
 

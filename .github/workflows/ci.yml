@@ -25,7 +25,7 @@ jobs:
       - run: python -m pip install -e '.[dev,web]'
       - run: ruff format --check .
       - run: ruff check .
-      - run: mypy src/trustflow
+      - run: mypy src/claimseal
       - run: python scripts/check_architecture.py
       - run: python scripts/security_scan.py
       - run: python scripts/secret_scan.py
@@ -39,8 +39,8 @@ jobs:
           if-no-files-found: error
           retention-days: 7
       - run: python scripts/check_contract.py
-      - run: pytest --cov=trustflow --cov-branch --cov-report=xml
-      - run: trustflow demo
+      - run: pytest --cov=claimseal --cov-branch --cov-report=xml
+      - run: claimseal demo
       - run: python -m pip_audit
 
   adversarial-evaluation:

@@ -3,7 +3,7 @@ from datetime import datetime
 import pytest
 from pydantic import ValidationError
 
-from trustflow.domain.models import SourceDocument
+from claimseal.domain.models import SourceDocument
 
 
 def test_extra_fields_rejected() -> None:

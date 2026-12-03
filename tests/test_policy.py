@@ -1,13 +1,13 @@
 from datetime import UTC, datetime, timedelta
 
-from trustflow.domain.models import (
+from claimseal.domain.models import (
     AnswerStatus,
     ApplicabilityScope,
     Evidence,
     PolicySettings,
     QuestionSensitivity,
 )
-from trustflow.domain.policy import decide_status, evidence_conflicts
+from claimseal.domain.policy import decide_status, evidence_conflicts
 
 
 def evidence(text: str, source_id: str = "s", **kwargs) -> Evidence:

@@ -7,7 +7,7 @@ import pytest
 
 def _load_release_artifacts_script() -> ModuleType:
     path = Path(__file__).resolve().parents[1] / "scripts" / "check_release_artifacts.py"
-    spec = spec_from_file_location("trustflow_release_artifacts_output_path", path)
+    spec = spec_from_file_location("claimseal_release_artifacts_output_path", path)
     assert spec is not None and spec.loader is not None
     module = module_from_spec(spec)
     spec.loader.exec_module(module)

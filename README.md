@@ -1,10 +1,10 @@
-# TrustFlow
+# ClaimSeal
 
-[![CI](https://github.com/TensorScholar/trustflow/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/TensorScholar/trustflow/actions/workflows/ci.yml)
+[![CI](https://github.com/TensorScholar/claimseal/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/TensorScholar/claimseal/actions/workflows/ci.yml)
 
 **Evidence-governed RFP and security-questionnaire automation.**
 
-TrustFlow converts questionnaires into evidence-backed, reviewable claims instead of treating answer generation as an unconstrained text-completion problem.
+ClaimSeal converts questionnaires into evidence-backed, reviewable claims instead of treating answer generation as an unconstrained text-completion problem.
 
 ```text
 safe document import -> question extraction -> approved evidence retrieval
@@ -14,11 +14,11 @@ safe document import -> question extraction -> approved evidence retrieval
 
 > No evidence, no external claim.
 
-TrustFlow `0.1.0rc2` is a hardened engineering release candidate for demonstration and external review. It is **not a production-ready hosted service**.
+ClaimSeal `0.1.0rc2` is a hardened engineering release candidate for demonstration and external review. It is **not a production-ready hosted service**.
 
-## Why TrustFlow
+## Why ClaimSeal
 
-RFP and security-questionnaire workflows fail when generated answers cannot be traced to approved evidence or when sensitive claims bypass review. TrustFlow makes those controls explicit:
+RFP and security-questionnaire workflows fail when generated answers cannot be traced to approved evidence or when sensitive claims bypass review. ClaimSeal makes those controls explicit:
 
 - approved, versioned, applicability-bounded and freshness-aware evidence sources;
 - deterministic evidence-only drafting by default;
@@ -38,7 +38,7 @@ No API key is required for the default local workflow.
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install -e '.[web]'
-trustflow demo
+claimseal demo
 ```
 
 For development:
@@ -47,8 +47,8 @@ For development:
 python -m pip install -e '.[dev,web]'
 ruff format --check .
 ruff check .
-mypy src/trustflow
-pytest --cov=trustflow --cov-branch
+mypy src/claimseal
+pytest --cov=claimseal --cov-branch
 ```
 
 CI validates the supported Python 3.11, 3.12 and 3.13 matrix.
@@ -59,9 +59,9 @@ Install the optional connector and provide its credential only through the envir
 
 ```bash
 python -m pip install -e '.[github]'
-export TRUSTFLOW_GITHUB_TOKEN='...'
-trustflow ingest-github-source \
-  --database trustflow.db \
+export CLAIMSEAL_GITHUB_TOKEN='...'
+claimseal ingest-github-source \
+  --database claimseal.db \
   --identifier security-policy \
   --title 'Security policy' \
   --owner security \
@@ -94,13 +94,13 @@ Export is fail closed. Drafts marked `review_required` or `conflict` need a succ
 
 When current source state invalidates a claim snapshot, `impact-scan` identifies the dependency and `revalidate` replaces only the affected draft while preserving its answer identity and historical review record. A previous approval remains historical but is not transferable to the new digest. Source-changed claims that would otherwise auto-answer are deliberately forced through fresh review before release.
 
-TrustFlow also rejects attempts to overwrite the imported source questionnaire and commits completed exports with an atomic create-if-absent operation. Evidence reuse is blocked when either source content or source provenance metadata has drifted since retrieval.
+ClaimSeal also rejects attempts to overwrite the imported source questionnaire and commits completed exports with an atomic create-if-absent operation. Evidence reuse is blocked when either source content or source provenance metadata has drifted since retrieval.
 
 See [revalidation and governance metrics](docs/revalidation-and-metrics.md), the [security model](docs/security-model.md), and [limitations](docs/limitations.md) before exposing any adapter or API beyond a local evaluation environment.
 
 ## Architecture
 
-TrustFlow is a modular monolith with hexagonal boundaries. Domain and application logic remain independent of document libraries, SQLite, FastAPI and other adapter dependencies.
+ClaimSeal is a modular monolith with hexagonal boundaries. Domain and application logic remain independent of document libraries, SQLite, FastAPI and other adapter dependencies.
 
 See [architecture](docs/architecture.md) and [ADR 0001](docs/adr/0001-modular-monolith.md).
 

@@ -15,8 +15,8 @@ from functools import partial
 from statistics import median
 from time import perf_counter
 
-from trustflow.domain.models import Evidence, PolicySettings, SourceDocument
-from trustflow.domain.retrieval import prepare_sources, retrieve, retrieve_prepared
+from claimseal.domain.models import Evidence, PolicySettings, SourceDocument
+from claimseal.domain.retrieval import prepare_sources, retrieve, retrieve_prepared
 
 SOURCE_COUNT = 48
 PASSAGES_PER_SOURCE = 24

@@ -4,8 +4,8 @@ import hashlib
 import httpx
 import pytest
 
-from trustflow.adapters.github_source import GitHubEvidenceSource, GitHubSourceError
-from trustflow.domain.models import SourceClassification
+from claimseal.adapters.github_source import GitHubEvidenceSource, GitHubSourceError
+from claimseal.domain.models import SourceClassification
 
 RESOLVED_COMMIT_SHA = "a" * 40
 FILE_COMMIT_SHA = "b" * 40

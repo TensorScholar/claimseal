@@ -1,9 +1,9 @@
 import json
 from datetime import UTC, datetime
 
-from trustflow.adapters.exporters import ExporterRegistry
-from trustflow.adapters.parsers import ParserRegistry
-from trustflow.domain.models import (
+from claimseal.adapters.exporters import ExporterRegistry
+from claimseal.adapters.parsers import ParserRegistry
+from claimseal.domain.models import (
     AnswerStatus,
     ApplicabilityScope,
     DraftAnswer,

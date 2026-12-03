@@ -1,7 +1,7 @@
 from datetime import UTC, datetime, timedelta
 
-from trustflow.domain.models import ApplicabilityScope, PolicySettings, SourceDocument
-from trustflow.domain.retrieval import prepare_sources, retrieve, retrieve_prepared
+from claimseal.domain.models import ApplicabilityScope, PolicySettings, SourceDocument
+from claimseal.domain.retrieval import prepare_sources, retrieve, retrieve_prepared
 
 
 def source(identifier: str, content: str, **kwargs) -> SourceDocument:

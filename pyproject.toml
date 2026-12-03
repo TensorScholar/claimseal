@@ -3,7 +3,7 @@ requires = ["setuptools>=83.0.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "trustflow"
+name = "claimseal"
 version = "0.1.0rc2"
 description = "Evidence-governed RFP and security questionnaire automation."
 readme = "README.md"
@@ -40,17 +40,17 @@ release = [
 ]
 
 [project.scripts]
-trustflow = "trustflow.cli:app"
+claimseal = "claimseal.cli:app"
 
 [project.urls]
-Homepage = "https://github.com/TensorScholar/trustflow"
-Issues = "https://github.com/TensorScholar/trustflow/issues"
+Homepage = "https://github.com/TensorScholar/claimseal"
+Issues = "https://github.com/TensorScholar/claimseal/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-trustflow = ["py.typed", "data/*.yaml", "data/*.json"]
+claimseal = ["py.typed", "data/*.yaml", "data/*.json"]
 
 [tool.pytest.ini_options]
 addopts = "-q --strict-markers --disable-warnings"
@@ -62,8 +62,8 @@ markers = [
 
 [tool.coverage.run]
 branch = true
-source = ["trustflow"]
-omit = ["src/trustflow/__main__.py", "src/trustflow/cli.py", "src/trustflow/web/app.py"]
+source = ["claimseal"]
+omit = ["src/claimseal/__main__.py", "src/claimseal/cli.py", "src/claimseal/web/app.py"]
 
 [tool.coverage.report]
 fail_under = 85
@@ -83,6 +83,6 @@ per-file-ignores = {"tests/**/*.py" = ["S101", "S105", "S106"], "scripts/**/*.py
 [tool.mypy]
 python_version = "3.11"
 strict = true
-packages = ["trustflow"]
+packages = ["claimseal"]
 mypy_path = "src"
 warn_unused_configs = true

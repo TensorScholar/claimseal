@@ -6,10 +6,10 @@ import pytest
 from docx import Document
 from openpyxl import Workbook, load_workbook
 
-from trustflow.adapters.exporters import ExporterRegistry
-from trustflow.adapters.parsers import ParserRegistry
-from trustflow.domain.errors import InvalidTransitionError, UnsafeExportError
-from trustflow.domain.models import AnswerStatus, DraftAnswer, Evidence
+from claimseal.adapters.exporters import ExporterRegistry
+from claimseal.adapters.parsers import ParserRegistry
+from claimseal.domain.errors import InvalidTransitionError, UnsafeExportError
+from claimseal.domain.models import AnswerStatus, DraftAnswer, Evidence
 
 
 def evidence(*, source_digest: str = "a" * 64) -> Evidence:

@@ -14,8 +14,8 @@ from urllib.parse import quote
 import httpx
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, RootModel, ValidationError
 
-from trustflow.domain.errors import TrustFlowError
-from trustflow.domain.models import SourceClassification, SourceDocument
+from claimseal.domain.errors import ClaimSealError
+from claimseal.domain.models import SourceClassification, SourceDocument
 
 _REPOSITORY_COMPONENT = re.compile(r"^[A-Za-z0-9_.-]{1,100}$")
 _GIT_SHA = r"^(?:[0-9a-f]{40}|[0-9a-f]{64})$"
@@ -26,7 +26,7 @@ _MAXIMUM_PATH_LENGTH = 4096
 TModel = TypeVar("TModel", bound=BaseModel)
 
 
-class GitHubSourceError(TrustFlowError):
+class GitHubSourceError(ClaimSealError):
     """A GitHub evidence source could not be retrieved or validated safely."""
 
 
@@ -123,7 +123,7 @@ class GitHubEvidenceSource:
             headers={
                 "Accept": "application/vnd.github+json",
                 "Authorization": f"Bearer {token}",
-                "User-Agent": "trustflow-github-evidence-source",
+                "User-Agent": "claimseal-github-evidence-source",
                 "X-GitHub-Api-Version": "2022-11-28",
             },
             timeout=httpx.Timeout(15.0),

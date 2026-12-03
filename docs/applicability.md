@@ -1,6 +1,6 @@
 # Evidence Applicability and Claim Safety
 
-TrustFlow distinguishes **relevant evidence** from **applicable evidence**. A source can be lexically relevant to a questionnaire question and still be unsafe to reuse for the requested external claim.
+ClaimSeal distinguishes **relevant evidence** from **applicable evidence**. A source can be lexically relevant to a questionnaire question and still be unsafe to reuse for the requested external claim.
 
 ## Applicability contract
 

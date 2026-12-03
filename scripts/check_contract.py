@@ -1,4 +1,4 @@
-"""Freeze and verify the TrustFlow v0.1 release-candidate compatibility surface."""
+"""Freeze and verify the ClaimSeal v0.1 release-candidate compatibility surface."""
 
 from __future__ import annotations
 
@@ -14,11 +14,11 @@ from typing import Any
 import click
 from typer.main import get_command
 
-import trustflow
-from trustflow.adapters.sqlite import SQLiteStore
-from trustflow.cli import app as cli_app
-from trustflow.domain.models import DraftAnswer, Questionnaire, ReviewDecision, SourceDocument
-from trustflow.web.app import (
+import claimseal
+from claimseal.adapters.sqlite import SQLiteStore
+from claimseal.cli import app as cli_app
+from claimseal.domain.models import DraftAnswer, Questionnaire, ReviewDecision, SourceDocument
+from claimseal.web.app import (
     GovernanceMetricsResponse,
     MetricsResponse,
     QuestionnaireResponse,
@@ -66,7 +66,7 @@ def _cli_contract() -> dict[str, object]:
     command = get_command(cli_app)
     commands = getattr(command, "commands", None)
     if not isinstance(commands, dict):
-        raise RuntimeError("TrustFlow CLI root does not expose a command mapping")
+        raise RuntimeError("ClaimSeal CLI root does not expose a command mapping")
     return {
         "root_params": [_click_param(param) for param in command.params],
         "commands": {
@@ -79,7 +79,7 @@ def _cli_contract() -> dict[str, object]:
 
 
 def _openapi_contract() -> dict[str, object]:
-    with tempfile.TemporaryDirectory(prefix="trustflow-contract-") as directory:
+    with tempfile.TemporaryDirectory(prefix="claimseal-contract-") as directory:
         root = Path(directory)
         schema = create_app(root / "contract.db", root / "uploads").openapi()
     info = schema.get("info")
@@ -103,7 +103,7 @@ def _model_schemas() -> dict[str, object]:
 
 
 def _sqlite_contract() -> dict[str, object]:
-    with tempfile.TemporaryDirectory(prefix="trustflow-contract-sqlite-") as directory:
+    with tempfile.TemporaryDirectory(prefix="claimseal-contract-sqlite-") as directory:
         database = Path(directory) / "contract.db"
         SQLiteStore(database)
         connection = sqlite3.connect(database)
@@ -157,7 +157,7 @@ def _sqlite_contract() -> dict[str, object]:
 
 
 def build_contract() -> dict[str, object]:
-    public_exports = sorted(getattr(trustflow, "__all__", ()))
+    public_exports = sorted(getattr(claimseal, "__all__", ()))
     return {
         "contract_schema": 1,
         "release_line": "0.1",

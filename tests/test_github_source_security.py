@@ -1,12 +1,12 @@
 from unittest.mock import MagicMock, patch
 
-from trustflow.adapters.github_source import GitHubEvidenceSource
+from claimseal.adapters.github_source import GitHubEvidenceSource
 
 
 def test_github_connector_ignores_ambient_proxy_environment() -> None:
     client_instance = MagicMock()
     with patch(
-        "trustflow.adapters.github_source.httpx.Client",
+        "claimseal.adapters.github_source.httpx.Client",
         return_value=client_instance,
     ) as client_factory:
         connector = GitHubEvidenceSource(token="github-test-token")

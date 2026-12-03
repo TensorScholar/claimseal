@@ -4,10 +4,10 @@ from datetime import UTC, datetime
 from pathlib import Path
 from statistics import median
 
-from trustflow.domain.audit import verify_chain
-from trustflow.domain.errors import InvalidTransitionError, NotFoundError
-from trustflow.domain.evidence import evidence_invalidation_reason
-from trustflow.domain.models import (
+from claimseal.domain.audit import verify_chain
+from claimseal.domain.errors import InvalidTransitionError, NotFoundError
+from claimseal.domain.evidence import evidence_invalidation_reason
+from claimseal.domain.models import (
     AnswerStatus,
     DraftAnswer,
     EvaluationCase,
@@ -21,10 +21,10 @@ from trustflow.domain.models import (
     ReviewState,
     SourceDocument,
 )
-from trustflow.domain.policy import decide_status
-from trustflow.domain.retrieval import PreparedSource, prepare_sources, retrieve, retrieve_prepared
-from trustflow.domain.review import answer_state_digest, review_binding_error
-from trustflow.ports.interfaces import (
+from claimseal.domain.policy import decide_status
+from claimseal.domain.retrieval import PreparedSource, prepare_sources, retrieve, retrieve_prepared
+from claimseal.domain.review import answer_state_digest, review_binding_error
+from claimseal.ports.interfaces import (
     AnswerGenerator,
     QuestionnaireExporter,
     QuestionnaireParser,
@@ -38,7 +38,7 @@ _RESOLVABLE_WITH_REVIEW = {
 _SUCCESSFUL_REVIEW_STATES = {ReviewState.APPROVED, ReviewState.EDITED}
 
 
-class TrustFlowService:
+class ClaimSealService:
     def __init__(
         self,
         *,

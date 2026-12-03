@@ -3,10 +3,10 @@ from pathlib import Path
 
 import pytest
 
-from trustflow.adapters.exporters import ExporterRegistry
-from trustflow.adapters.parsers import ParserRegistry
-from trustflow.domain.errors import UnsafeExportError
-from trustflow.domain.models import AnswerStatus, DraftAnswer, Evidence
+from claimseal.adapters.exporters import ExporterRegistry
+from claimseal.adapters.parsers import ParserRegistry
+from claimseal.domain.errors import UnsafeExportError
+from claimseal.domain.models import AnswerStatus, DraftAnswer, Evidence
 
 
 def test_export_preserves_destination_created_concurrently(tmp_path, monkeypatch) -> None:
@@ -39,7 +39,7 @@ def test_export_preserves_destination_created_concurrently(tmp_path, monkeypatch
         destination.write_text("concurrent owner", encoding="utf-8")
         raise FileExistsError
 
-    monkeypatch.setattr("trustflow.adapters.exporters.os.link", competing_create)
+    monkeypatch.setattr("claimseal.adapters.exporters.os.link", competing_create)
 
     with pytest.raises(UnsafeExportError, match="created concurrently"):
         ExporterRegistry().export(questionnaire, [answer], {}, output)

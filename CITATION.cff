@@ -1,6 +1,6 @@
 cff-version: 1.2.0
-message: "If you use TrustFlow, cite this repository."
-title: "TrustFlow"
+message: "If you use ClaimSeal, cite this repository."
+title: "ClaimSeal"
 version: "0.1.0rc2"
 authors:
   - family-names: Atashi

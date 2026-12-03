@@ -1,6 +1,6 @@
 """Deterministic question sensitivity classification."""
 
-from trustflow.domain.models import QuestionSensitivity
+from claimseal.domain.models import QuestionSensitivity
 
 
 def classify_sensitivity(text: str) -> QuestionSensitivity:

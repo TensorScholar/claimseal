@@ -3,12 +3,12 @@ from datetime import UTC, datetime, timedelta, timezone
 
 import pytest
 
-from trustflow.domain.errors import InvalidTransitionError
-from trustflow.domain.evidence import (
+from claimseal.domain.errors import InvalidTransitionError
+from claimseal.domain.evidence import (
     evidence_invalidation_reason,
     source_provenance_digest,
 )
-from trustflow.domain.models import (
+from claimseal.domain.models import (
     AnswerStatus,
     Evidence,
     PolicySettings,
@@ -16,7 +16,7 @@ from trustflow.domain.models import (
     SourceClassification,
     SourceDocument,
 )
-from trustflow.domain.retrieval import retrieve
+from claimseal.domain.retrieval import retrieve
 
 
 def _source() -> SourceDocument:

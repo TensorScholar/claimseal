@@ -1,6 +1,6 @@
 # Compatibility contract
 
-TrustFlow treats interface compatibility as release evidence rather than as an assumption. For the `0.1` release line through `0.1.0`, CI applies an exact compatibility freeze to the intentionally exposed surfaces described below.
+ClaimSeal treats interface compatibility as release evidence rather than as an assumption. For the `0.1` release line through `0.1.0`, CI applies an exact compatibility freeze to the intentionally exposed surfaces described below.
 
 This is a release-candidate control. It is not a promise that every internal module, database implementation detail, or future major version will remain unchanged forever.
 
@@ -8,7 +8,7 @@ This is a release-candidate control. It is not a promise that every internal mod
 
 The canonical compatibility manifest covers:
 
-- the package's top-level public Python exports (`trustflow.__all__`), which currently expose only `__version__`;
+- the package's top-level public Python exports (`claimseal.__all__`), which currently expose only `__version__`;
 - CLI command names and their arguments/options, requiredness, multiplicity, choices, and defaults;
 - the normalized FastAPI OpenAPI document for the local evaluation API;
 - JSON Schema for externally serialized domain/API models used by the current release surface;
@@ -68,8 +68,8 @@ It does not establish a general-purpose migration framework or guarantee arbitra
 
 ## Dependency and generator drift
 
-OpenAPI, JSON Schema, and CLI metadata are generated through dependencies such as FastAPI, Pydantic, Typer, and Click. A dependency-resolution change can therefore alter the canonical contract even when TrustFlow source code appears unchanged. The strict gate catches that drift intentionally. A changed generated contract must be reviewed before acceptance; dependency drift is not an automatic reason to refresh the lock.
+OpenAPI, JSON Schema, and CLI metadata are generated through dependencies such as FastAPI, Pydantic, Typer, and Click. A dependency-resolution change can therefore alter the canonical contract even when ClaimSeal source code appears unchanged. The strict gate catches that drift intentionally. A changed generated contract must be reviewed before acceptance; dependency drift is not an automatic reason to refresh the lock.
 
 ## Post-1.0 evolution
 
-TrustFlow does not yet claim a general semantic-version-aware compatibility engine. After the stable release, compatibility policy can evolve from this exact freeze into additive/breaking-change classification if real integration requirements justify that complexity. Until then, the exact freeze is the simpler and safer release control.
+ClaimSeal does not yet claim a general semantic-version-aware compatibility engine. After the stable release, compatibility policy can evolve from this exact freeze into additive/breaking-change classification if real integration requirements justify that complexity. Until then, the exact freeze is the simpler and safer release control.

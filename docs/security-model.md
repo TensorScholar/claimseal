@@ -1,6 +1,6 @@
 # Security model
 
-TrustFlow treats questionnaires and evidence files as untrusted input and externally shared answers as governed output.
+ClaimSeal treats questionnaires and evidence files as untrusted input and externally shared answers as governed output.
 
 ## Protected assets
 
@@ -93,7 +93,7 @@ TrustFlow treats questionnaires and evidence files as untrusted input and extern
 
 ## Residual risk
 
-TrustFlow does not include an OCR sandbox, malware engine, hosted identity layer, tenant-isolation layer, external audit anchor or connector credential-management system. The GitHub adapter cannot prove that the supplied credential is least-privileged, correctly governed by organization SSO, or rotated appropriately; those remain deployment responsibilities. Git commit timestamps are repository-supplied provenance and are not independent evidence of operational validity. Reviewer values are caller-supplied labels rather than authenticated identities. Exported filesystem artifacts and SQLite audit records remain separate resources without a distributed transaction or recovery journal.
+ClaimSeal does not include an OCR sandbox, malware engine, hosted identity layer, tenant-isolation layer, external audit anchor or connector credential-management system. The GitHub adapter cannot prove that the supplied credential is least-privileged, correctly governed by organization SSO, or rotated appropriately; those remain deployment responsibilities. Git commit timestamps are repository-supplied provenance and are not independent evidence of operational validity. Reviewer values are caller-supplied labels rather than authenticated identities. Exported filesystem artifacts and SQLite audit records remain separate resources without a distributed transaction or recovery journal.
 
 The optional API still has no authentication, authorization, rate limiting, DLP or tenant isolation. Its local-only checks reduce accidental exposure; they do not make remote hosting safe, and a local reverse proxy can alter the apparent network boundary. `--allow-unsafe-remote` is deliberately named as an unsafe evaluation escape hatch rather than a security feature.
 

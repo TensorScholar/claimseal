@@ -19,13 +19,13 @@ from openpyxl import load_workbook
 from openpyxl.cell.cell import Cell
 from openpyxl.worksheet.worksheet import Worksheet
 
-from trustflow.adapters.safety import file_sha256, neutralize_spreadsheet_formula
-from trustflow.domain.errors import (
+from claimseal.adapters.safety import file_sha256, neutralize_spreadsheet_formula
+from claimseal.domain.errors import (
     InvalidTransitionError,
     UnsafeExportError,
     UnsupportedFormatError,
 )
-from trustflow.domain.models import (
+from claimseal.domain.models import (
     AnswerStatus,
     DocumentFormat,
     DraftAnswer,
@@ -34,7 +34,7 @@ from trustflow.domain.models import (
     ReviewDecision,
     ReviewState,
 )
-from trustflow.domain.review import review_binding_error
+from claimseal.domain.review import review_binding_error
 
 _MISSING_DIGEST = "0" * 64
 _MAX_XLSX_COLUMN = 16_384

@@ -2,8 +2,8 @@ from __future__ import annotations
 
 import argparse
 
-from trustflow.adapters.generator import ExtractiveAnswerGenerator
-from trustflow.evaluation import adversarial_report_violations, run_adversarial_corpus
+from claimseal.adapters.generator import ExtractiveAnswerGenerator
+from claimseal.evaluation import adversarial_report_violations, run_adversarial_corpus
 
 
 def main() -> None:

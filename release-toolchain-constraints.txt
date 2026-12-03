@@ -1,4 +1,4 @@
-# TrustFlow release-only toolchain constraints.
+# ClaimSeal release-only toolchain constraints.
 # Keep ordinary package builds flexible; the release workflow applies this lock to
 # its frontend environment and isolated PEP 517 build dependencies.
 build==1.6.0

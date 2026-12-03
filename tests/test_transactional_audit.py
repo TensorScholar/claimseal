@@ -2,14 +2,14 @@ import json
 
 import pytest
 
-from trustflow.adapters.exporters import ExporterRegistry
-from trustflow.adapters.generator import ExtractiveAnswerGenerator
-from trustflow.adapters.memory import MemoryStore
-from trustflow.adapters.parsers import ParserRegistry
-from trustflow.adapters.sqlite import SQLiteStore
-from trustflow.application.service import TrustFlowService
-from trustflow.domain.audit import verify_chain
-from trustflow.domain.models import AuditEvent, ReviewState, SourceDocument
+from claimseal.adapters.exporters import ExporterRegistry
+from claimseal.adapters.generator import ExtractiveAnswerGenerator
+from claimseal.adapters.memory import MemoryStore
+from claimseal.adapters.parsers import ParserRegistry
+from claimseal.adapters.sqlite import SQLiteStore
+from claimseal.application.service import ClaimSealService
+from claimseal.domain.audit import verify_chain
+from claimseal.domain.models import AuditEvent, ReviewState, SourceDocument
 
 
 class FailingAuditMemoryStore(MemoryStore):
@@ -50,8 +50,8 @@ class FailingSecondGenerator:
         return ("Supported answer.", 0.9)
 
 
-def _service(store: MemoryStore) -> TrustFlowService:
-    return TrustFlowService(
+def _service(store: MemoryStore) -> ClaimSealService:
+    return ClaimSealService(
         store=store,
         parser=ParserRegistry(),
         exporter=ExporterRegistry(),
@@ -143,7 +143,7 @@ def test_draft_batch_rolls_back_when_later_audit_append_fails(tmp_path) -> None:
 
 def test_generator_failure_does_not_leave_partial_draft(tmp_path) -> None:
     store = MemoryStore()
-    service = TrustFlowService(
+    service = ClaimSealService(
         store=store,
         parser=ParserRegistry(),
         exporter=ExporterRegistry(),

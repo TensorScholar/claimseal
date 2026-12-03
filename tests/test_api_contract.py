@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from trustflow.web.app import create_app
+from claimseal.web.app import create_app
 
 
 def _response_schema(

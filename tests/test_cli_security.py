@@ -3,7 +3,7 @@ from pathlib import Path
 import pytest
 import typer
 
-from trustflow.cli import _is_loopback_host, serve
+from claimseal.cli import _is_loopback_host, serve
 
 
 def test_loopback_host_detection_is_fail_closed() -> None:

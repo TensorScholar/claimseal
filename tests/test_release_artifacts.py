@@ -10,7 +10,7 @@ import pytest
 
 def _load_release_artifacts_script() -> ModuleType:
     path = Path(__file__).resolve().parents[1] / "scripts" / "check_release_artifacts.py"
-    spec = spec_from_file_location("trustflow_release_artifacts_script", path)
+    spec = spec_from_file_location("claimseal_release_artifacts_script", path)
     assert spec is not None and spec.loader is not None
     module = module_from_spec(spec)
     spec.loader.exec_module(module)
@@ -102,14 +102,14 @@ def test_release_member_paths_reject_traversal_and_sensitive_payloads() -> None:
     with pytest.raises(SystemExit, match="unsafe distribution member path"):
         _validate_member_name("C:/customer-data.json")
     with pytest.raises(SystemExit, match="forbidden release payload member"):
-        _validate_member_name("trustflow/.env")
+        _validate_member_name("claimseal/.env")
     with pytest.raises(SystemExit, match="forbidden release payload member"):
-        _validate_member_name("trustflow/private.key")
+        _validate_member_name("claimseal/private.key")
 
 
 def test_release_member_paths_accept_normal_package_files() -> None:
-    _validate_member_name("trustflow-0.1.0rc2/src/trustflow/domain/models.py")
-    _validate_member_name("trustflow-0.1.0rc2/LICENSE")
+    _validate_member_name("claimseal-0.1.0rc2/src/claimseal/domain/models.py")
+    _validate_member_name("claimseal-0.1.0rc2/LICENSE")
 
 
 def test_reproducibility_check_rejects_byte_drift(tmp_path: Path) -> None:

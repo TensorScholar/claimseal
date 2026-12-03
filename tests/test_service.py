@@ -3,14 +3,14 @@ from datetime import UTC, datetime, timedelta
 
 import pytest
 
-from trustflow.domain.errors import InvalidTransitionError, NotFoundError
-from trustflow.domain.models import (
+from claimseal.domain.errors import InvalidTransitionError, NotFoundError
+from claimseal.domain.models import (
     AnswerStatus,
     ReviewDecision,
     ReviewState,
     SourceDocument,
 )
-from trustflow.domain.review import answer_state_digest
+from claimseal.domain.review import answer_state_digest
 
 
 def questionnaire_file(tmp_path):

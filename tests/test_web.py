@@ -6,7 +6,7 @@ import pytest
 pytest.importorskip("fastapi")
 from fastapi.testclient import TestClient
 
-from trustflow.web.app import create_app
+from claimseal.web.app import create_app
 
 
 def _client(tmp_path, *, host: str = "127.0.0.1", allow_remote: bool = False) -> TestClient:

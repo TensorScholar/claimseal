@@ -7,9 +7,9 @@ import re
 from dataclasses import dataclass
 from datetime import datetime
 
-from trustflow.domain.claim_safety import infer_claim_scope, source_matches_claim_scope
-from trustflow.domain.evidence import source_content_digest, source_provenance_digest
-from trustflow.domain.models import Evidence, PolicySettings, SourceDocument
+from claimseal.domain.claim_safety import infer_claim_scope, source_matches_claim_scope
+from claimseal.domain.evidence import source_content_digest, source_provenance_digest
+from claimseal.domain.models import Evidence, PolicySettings, SourceDocument
 
 _TOKEN = re.compile(r"[a-z0-9][a-z0-9_./-]+", re.IGNORECASE)
 _PASSAGE_SPLIT = re.compile(r"(?<=[.!?])(?:\s+|\n+)|\n+")

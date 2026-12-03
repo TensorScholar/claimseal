@@ -2,17 +2,17 @@ from datetime import UTC, datetime
 
 import pytest
 
-from trustflow.adapters.exporters import ExporterRegistry
-from trustflow.adapters.generator import ExtractiveAnswerGenerator
-from trustflow.adapters.memory import MemoryStore
-from trustflow.adapters.parsers import ParserRegistry
-from trustflow.application.service import TrustFlowService
-from trustflow.domain.models import SourceDocument
+from claimseal.adapters.exporters import ExporterRegistry
+from claimseal.adapters.generator import ExtractiveAnswerGenerator
+from claimseal.adapters.memory import MemoryStore
+from claimseal.adapters.parsers import ParserRegistry
+from claimseal.application.service import ClaimSealService
+from claimseal.domain.models import SourceDocument
 
 
 @pytest.fixture
-def service() -> TrustFlowService:
-    service = TrustFlowService(
+def service() -> ClaimSealService:
+    service = ClaimSealService(
         store=MemoryStore(),
         parser=ParserRegistry(),
         exporter=ExporterRegistry(),

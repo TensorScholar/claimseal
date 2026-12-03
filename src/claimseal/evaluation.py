@@ -7,9 +7,9 @@ from typing import Literal
 
 from pydantic import AwareDatetime
 
-from trustflow.application.evaluation import evaluate_adversarial_cases
-from trustflow.domain.evidence import evidence_invalidation_reason
-from trustflow.domain.models import (
+from claimseal.application.evaluation import evaluate_adversarial_cases
+from claimseal.domain.evidence import evidence_invalidation_reason
+from claimseal.domain.models import (
     AnswerStatus,
     DocumentFormat,
     EvaluationCase,
@@ -22,8 +22,8 @@ from trustflow.domain.models import (
     SourceDocument,
     StrictModel,
 )
-from trustflow.domain.retrieval import retrieve
-from trustflow.ports.interfaces import AnswerGenerator
+from claimseal.domain.retrieval import retrieve
+from claimseal.ports.interfaces import AnswerGenerator
 
 
 class DraftCaseSpec(StrictModel):
@@ -95,7 +95,7 @@ def adversarial_report_violations(report: AdversarialEvaluationReport) -> tuple[
 
 
 def load_adversarial_corpus() -> AdversarialCorpus:
-    resource = files("trustflow").joinpath("data/adversarial_claim_corpus.json")
+    resource = files("claimseal").joinpath("data/adversarial_claim_corpus.json")
     corpus = AdversarialCorpus.model_validate_json(resource.read_text(encoding="utf-8"))
 
     covered = {case.scenario for case in corpus.draft_cases}

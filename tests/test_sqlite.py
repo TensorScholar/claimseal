@@ -4,10 +4,10 @@ from datetime import UTC, datetime
 
 import pytest
 
-from trustflow.adapters.sqlite import SQLiteStore
-from trustflow.domain.audit import make_event
-from trustflow.domain.errors import InvalidTransitionError
-from trustflow.domain.models import (
+from claimseal.adapters.sqlite import SQLiteStore
+from claimseal.domain.audit import make_event
+from claimseal.domain.errors import InvalidTransitionError
+from claimseal.domain.models import (
     AnswerStatus,
     DocumentFormat,
     DraftAnswer,
@@ -21,7 +21,7 @@ from trustflow.domain.models import (
 
 
 def test_sqlite_roundtrip(tmp_path) -> None:
-    store = SQLiteStore(tmp_path / "trustflow.db")
+    store = SQLiteStore(tmp_path / "claimseal.db")
     source = SourceDocument(
         id="s",
         title="S",
@@ -135,7 +135,7 @@ def test_sqlite_migrates_legacy_single_review_as_unbound_history(tmp_path) -> No
 def test_concurrent_audit_appends_are_serialized(tmp_path) -> None:
     from concurrent.futures import ThreadPoolExecutor
 
-    from trustflow.domain.audit import verify_chain
+    from claimseal.domain.audit import verify_chain
 
     path = tmp_path / "concurrent.db"
     store = SQLiteStore(path)

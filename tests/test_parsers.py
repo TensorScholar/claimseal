@@ -4,8 +4,8 @@ import json
 from docx import Document
 from openpyxl import Workbook
 
-from trustflow.adapters.parsers import ParserRegistry
-from trustflow.domain.models import DocumentFormat, QuestionSensitivity
+from claimseal.adapters.parsers import ParserRegistry
+from claimseal.domain.models import DocumentFormat, QuestionSensitivity
 
 
 def test_json_parser(tmp_path) -> None:
@@ -45,7 +45,7 @@ def test_xlsx_parser(tmp_path) -> None:
 def test_xlsx_parser_rejects_question_on_hidden_sheet(tmp_path) -> None:
     import pytest
 
-    from trustflow.domain.errors import InvalidQuestionnaireError
+    from claimseal.domain.errors import InvalidQuestionnaireError
 
     path = tmp_path / "hidden-sheet.xlsx"
     workbook = Workbook()
@@ -63,7 +63,7 @@ def test_xlsx_parser_rejects_question_on_hidden_sheet(tmp_path) -> None:
 def test_xlsx_parser_rejects_question_on_hidden_row(tmp_path) -> None:
     import pytest
 
-    from trustflow.domain.errors import InvalidQuestionnaireError
+    from claimseal.domain.errors import InvalidQuestionnaireError
 
     path = tmp_path / "hidden-row.xlsx"
     workbook = Workbook()
@@ -80,7 +80,7 @@ def test_xlsx_parser_rejects_question_on_hidden_row(tmp_path) -> None:
 def test_xlsx_parser_rejects_question_in_hidden_column(tmp_path) -> None:
     import pytest
 
-    from trustflow.domain.errors import InvalidQuestionnaireError
+    from claimseal.domain.errors import InvalidQuestionnaireError
 
     path = tmp_path / "hidden-column.xlsx"
     workbook = Workbook()
@@ -108,7 +108,7 @@ def test_docx_parser(tmp_path) -> None:
 def test_empty_questionnaire_rejected(tmp_path) -> None:
     import pytest
 
-    from trustflow.domain.errors import InvalidQuestionnaireError
+    from claimseal.domain.errors import InvalidQuestionnaireError
 
     path = tmp_path / "empty.json"
     path.write_text('{"questions": []}', encoding="utf-8")

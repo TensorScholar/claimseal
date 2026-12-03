@@ -1,13 +1,13 @@
 from datetime import UTC, datetime
 
-from trustflow.domain.claim_safety import (
+from claimseal.domain.claim_safety import (
     claim_risk_reasons,
     infer_claim_scope,
     source_matches_claim_scope,
 )
-from trustflow.domain.evidence import evidence_invalidation_reason, source_provenance_digest
-from trustflow.domain.models import ApplicabilityScope, PolicySettings, SourceDocument
-from trustflow.domain.retrieval import retrieve
+from claimseal.domain.evidence import evidence_invalidation_reason, source_provenance_digest
+from claimseal.domain.models import ApplicabilityScope, PolicySettings, SourceDocument
+from claimseal.domain.retrieval import retrieve
 
 
 def _source(scope: ApplicabilityScope) -> SourceDocument:

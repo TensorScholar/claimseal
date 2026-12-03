@@ -1,6 +1,6 @@
 """Offline, evidence-only answer generator."""
 
-from trustflow.domain.models import Evidence
+from claimseal.domain.models import Evidence
 
 
 class ExtractiveAnswerGenerator:

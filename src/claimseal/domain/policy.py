@@ -5,8 +5,8 @@ from __future__ import annotations
 import re
 from datetime import UTC, datetime
 
-from trustflow.domain.claim_safety import claim_risk_reasons, infer_claim_scope
-from trustflow.domain.models import (
+from claimseal.domain.claim_safety import claim_risk_reasons, infer_claim_scope
+from claimseal.domain.models import (
     AnswerStatus,
     Evidence,
     PolicySettings,

@@ -5,12 +5,12 @@ import tempfile
 from datetime import UTC, datetime
 from pathlib import Path
 
-from trustflow.application.bootstrap import build_service
-from trustflow.domain.models import AnswerStatus, ReviewState, SourceDocument
+from claimseal.application.bootstrap import build_service
+from claimseal.domain.models import AnswerStatus, ReviewState, SourceDocument
 
 
 def run_demo(directory: str | Path | None = None) -> dict[str, object]:
-    root = Path(directory) if directory else Path(tempfile.mkdtemp(prefix="trustflow-demo-"))
+    root = Path(directory) if directory else Path(tempfile.mkdtemp(prefix="claimseal-demo-"))
     root.mkdir(parents=True, exist_ok=True)
     questionnaire_path = root / "questionnaire.json"
     questionnaire_path.write_text(
@@ -25,7 +25,7 @@ def run_demo(directory: str | Path | None = None) -> dict[str, object]:
         ),
         encoding="utf-8",
     )
-    service = build_service(root / "trustflow.db")
+    service = build_service(root / "claimseal.db")
     service.ingest_source(
         SourceDocument(
             id="src_security",

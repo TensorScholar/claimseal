@@ -9,10 +9,10 @@ from pydantic import AwareDatetime, BaseModel, ConfigDict, Field
 from starlette.middleware.base import RequestResponseEndpoint
 from starlette.responses import JSONResponse, Response
 
-from trustflow._version import __version__
-from trustflow.application.bootstrap import build_service
-from trustflow.domain.errors import TrustFlowError, UnsafeDocumentError
-from trustflow.domain.models import (
+from claimseal._version import __version__
+from claimseal.application.bootstrap import build_service
+from claimseal.domain.errors import ClaimSealError, UnsafeDocumentError
+from claimseal.domain.models import (
     DocumentFormat,
     DraftAnswer,
     Question,
@@ -106,15 +106,15 @@ def _apply_security_headers(response: Response) -> Response:
 
 
 def create_app(
-    database: str | Path = "trustflow.db",
-    upload_dir: str | Path = ".trustflow/uploads",
+    database: str | Path = "claimseal.db",
+    upload_dir: str | Path = ".claimseal/uploads",
     *,
     allow_remote: bool = False,
 ) -> FastAPI:
     service = build_service(database)
     upload_root = Path(upload_dir).expanduser().resolve()
     upload_root.mkdir(parents=True, exist_ok=True)
-    app = FastAPI(title="TrustFlow", version=__version__)
+    app = FastAPI(title="ClaimSeal", version=__version__)
 
     @app.middleware("http")
     async def security_boundary(
@@ -138,7 +138,7 @@ def create_app(
         try:
             service.ingest_source(item)
             return item
-        except TrustFlowError as exc:
+        except ClaimSealError as exc:
             raise HTTPException(status_code=400, detail=str(exc)) from exc
 
     @app.post("/questionnaires/import", response_model=QuestionnaireResponse)
@@ -158,7 +158,7 @@ def create_app(
                     handle.write(chunk)
             questionnaire = service.import_questionnaire(destination)
             return _public_questionnaire(questionnaire)
-        except TrustFlowError as exc:
+        except ClaimSealError as exc:
             destination.unlink(missing_ok=True)
             raise HTTPException(status_code=400, detail=str(exc)) from exc
         except Exception as exc:
@@ -172,14 +172,14 @@ def create_app(
     def draft(identifier: str) -> list[DraftAnswer]:
         try:
             return service.draft(identifier)
-        except TrustFlowError as exc:
+        except ClaimSealError as exc:
             raise HTTPException(status_code=400, detail=str(exc)) from exc
 
     @app.post("/questionnaires/{identifier}/revalidate", response_model=list[DraftAnswer])
     def revalidate(identifier: str, source_id: str | None = None) -> list[DraftAnswer]:
         try:
             return service.revalidate(identifier, source_id=source_id)
-        except TrustFlowError as exc:
+        except ClaimSealError as exc:
             raise HTTPException(status_code=400, detail=str(exc)) from exc
 
     @app.post("/answers/{identifier}/review", response_model=ReviewDecision)
@@ -192,14 +192,14 @@ def create_app(
                 final_text=request.final_text,
                 note=request.note,
             )
-        except TrustFlowError as exc:
+        except ClaimSealError as exc:
             raise HTTPException(status_code=400, detail=str(exc)) from exc
 
     @app.get("/questionnaires/{identifier}/metrics", response_model=MetricsResponse)
     def metrics(identifier: str) -> MetricsResponse:
         try:
             return MetricsResponse.model_validate(service.metrics(identifier))
-        except TrustFlowError as exc:
+        except ClaimSealError as exc:
             raise HTTPException(status_code=400, detail=str(exc)) from exc
 
     @app.get(
@@ -209,7 +209,7 @@ def create_app(
     def governance_metrics(identifier: str) -> GovernanceMetricsResponse:
         try:
             return GovernanceMetricsResponse.model_validate(service.governance_metrics(identifier))
-        except TrustFlowError as exc:
+        except ClaimSealError as exc:
             raise HTTPException(status_code=400, detail=str(exc)) from exc
 
     return app

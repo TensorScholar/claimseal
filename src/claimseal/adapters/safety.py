@@ -7,8 +7,8 @@ import hashlib
 import zipfile
 from pathlib import Path, PurePosixPath
 
-from trustflow.domain.errors import UnsafeDocumentError
-from trustflow.domain.models import DocumentFormat, PolicySettings
+from claimseal.domain.errors import UnsafeDocumentError
+from claimseal.domain.models import DocumentFormat, PolicySettings
 
 _ALLOWED = {item.value for item in DocumentFormat}
 _MACRO_MARKERS = ("vbaproject.bin", "macros/")

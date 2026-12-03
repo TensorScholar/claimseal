@@ -4,17 +4,17 @@ from __future__ import annotations
 
 from collections import Counter
 
-from trustflow.domain.errors import InvalidTransitionError
-from trustflow.domain.models import (
+from claimseal.domain.errors import InvalidTransitionError
+from claimseal.domain.models import (
     AnswerStatus,
     EvaluationCase,
     EvaluationSummary,
     PolicySettings,
     SourceDocument,
 )
-from trustflow.domain.policy import decide_status
-from trustflow.domain.retrieval import retrieve
-from trustflow.ports.interfaces import AnswerGenerator
+from claimseal.domain.policy import decide_status
+from claimseal.domain.retrieval import retrieve
+from claimseal.ports.interfaces import AnswerGenerator
 
 
 def evaluate_adversarial_cases(
