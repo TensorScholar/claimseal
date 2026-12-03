@@ -43,19 +43,89 @@ def _json_value(value: Any) -> Any:
     return repr(value)
 
 
-def _click_param(param: click.Parameter) -> dict[str, object]:
+# Canonical parameter type vocabulary. Typer reflects parameters either as
+# parameter-type instances (older typer, vendored click types) or as wrapper
+# objects exposing ``type_descriptor`` (typer >= 0.29); both worlds must
+# produce byte-identical contracts so the frozen lock does not depend on the
+# installed typer version.
+_CLI_PARAM_TYPES = {
+    bool: "boolean",
+    str: "str",
+    int: "integer",
+    float: "float",
+    Path: "path",
+}
+
+
+def _param_annotation(param: Any) -> Any:
+    """Return the declared parameter type across supported typer/click shapes."""
+
+    descriptor = getattr(param, "type_descriptor", None)
+    if descriptor is not None:
+        annotation = getattr(descriptor, "annotation", None)
+        if annotation is not None:
+            return annotation
+    plain_type = getattr(param, "type", None)
+    if plain_type is not None:
+        return plain_type
+    bare_type = getattr(param, "bare_type", None)
+    if callable(bare_type):
+        bare_type = bare_type()
+    return bare_type
+
+
+def _param_kind(param: Any) -> str:
+    """Distinguish options from arguments across supported typer/click shapes."""
+
+    param_type_name = getattr(param, "param_type_name", None)
+    if param_type_name in ("option", "argument"):
+        return param_type_name
+    return "option" if isinstance(param, click.Option) else "argument"
+
+
+def _param_type_name(param: Any) -> str:
+    annotation = _param_annotation(param)
+    if isinstance(annotation, type):
+        if annotation in _CLI_PARAM_TYPES:
+            return _CLI_PARAM_TYPES[annotation]
+        if issubclass(annotation, Enum):
+            return "choice"
+        return annotation.__name__
+    for candidate in (annotation, getattr(param, "type", None)):
+        name = getattr(candidate, "name", None)
+        if name == "int range":
+            # Bounded integer ranges are integers in the compatibility surface.
+            return "integer"
+        if name is not None:
+            return name
+    return "unknown"
+
+
+def _param_choices(param: Any, annotation: Any) -> list[str] | None:
+    if isinstance(annotation, type) and issubclass(annotation, Enum):
+        return [member.value for member in annotation]
+    for candidate in (annotation, getattr(param, "type", None)):
+        choices = getattr(candidate, "choices", None)
+        if choices:
+            return list(choices)
+    return None
+
+
+def _click_param(param: Any) -> dict[str, object]:
+    annotation = _param_annotation(param)
     result: dict[str, object] = {
         "name": param.name,
-        "kind": "option" if isinstance(param, click.Option) else "argument",
+        "kind": _param_kind(param),
         "required": bool(param.required),
         "nargs": param.nargs,
         "multiple": bool(getattr(param, "multiple", False)),
-        "type": getattr(param.type, "name", type(param.type).__name__),
+        "type": _param_type_name(param),
     }
-    if isinstance(param, click.Option):
+    if result["kind"] == "option":
         result["opts"] = sorted([*param.opts, *param.secondary_opts])
-    if isinstance(param.type, click.Choice):
-        result["choices"] = list(param.type.choices)
+    choices = _param_choices(param, annotation)
+    if choices is not None:
+        result["choices"] = choices
     default = getattr(param, "default", None)
     if default is not None:
         result["default"] = _json_value(default)
