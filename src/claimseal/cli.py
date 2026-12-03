@@ -12,7 +12,7 @@ from rich.table import Table
 from claimseal._version import __version__
 from claimseal.application.bootstrap import build_service
 from claimseal.demo import run_demo
-from claimseal.domain.errors import InvalidTransitionError, ClaimSealError
+from claimseal.domain.errors import ClaimSealError, InvalidTransitionError
 from claimseal.domain.models import ReviewState, SourceClassification, SourceDocument
 
 app = typer.Typer(help="Evidence-governed RFP and security questionnaire automation.")
