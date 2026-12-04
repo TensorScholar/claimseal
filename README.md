@@ -105,4 +105,4 @@ Run `claimseal COMMAND --help` for arguments and flags.
 
 Lexical retrieval and claim checks are conservative heuristics rather than semantic entailment proofs, PDF parsing is bounded rather than a malware sandbox, and the optional GitHub connector reads one pinned commit of a single file. See [limitations](docs/limitations.md) and the [security model](docs/security-model.md).
 
-Part of the [TensorScholar](https://github.com/TensorScholar) stack. Licensed under [Apache-2.0](LICENSE).
+Licensed under [Apache-2.0](LICENSE).
