@@ -1,7 +1,7 @@
 <h1 align="center">claimseal</h1>
 
 <p align="center">
-  <strong>Evidence-governed RFP and security-questionnaire answers.</strong>
+  <strong>Evidence-locked RFP and security-questionnaire answers, verified again at export.</strong>
 </p>
 
 <p align="center">
@@ -10,7 +10,51 @@
   <a href="LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-64748b"></a>
 </p>
 
-A questionnaire answer can cite the wrong product’s policy, retain an approval after its source changes, or ship with no approved evidence at all. ClaimSeal fingerprints the questionnaire and sources, drafts only from retained evidence, binds review to the exact answer and evidence digests, and repeats the checks at export. No approved evidence produces `unanswerable`, not a plausible guess.
+Every 200-row buyer security spreadsheet hides the same three bugs: an answer pulled from the wrong product tier, a sign-off carried over after last month's policy update, or a confident "Yes" written with no backing doc at all.
+
+### Why not RAG or an LLM over our wiki?
+
+Standard RAG paraphrases policy text, mixes tiers, invents plausible answers when evidence is absent, and forgets when a source document changes next month. **ClaimSeal** drafts strictly from verbatim approved excerpts (emitting `unanswerable` on gaps), binds human review to exact answer and source hashes, and re-verifies every check at export.
+
+## Quickstart
+
+Runs locally from PyPI with no repo clone, API key, LLM, or network call:
+
+```bash
+python -m pip install claimseal
+claimseal demo --directory ./demo-run
+claimseal verify-audit ./demo-run/claimseal.db
+```
+
+```text
+{
+  "questionnaire": {
+    "questions": [
+      { "id": "q1", "text": "Do you encrypt customer data at rest?", "sensitivity": "security", ... },
+      { "id": "q2", "text": "Do you provide legal indemnity?", "sensitivity": "legal", ... },
+      { "id": "q3", "text": "What is your favorite color?", "sensitivity": "standard", ... }
+    ], ...
+  },
+  "answers": [
+    {
+      "question_id": "q1",
+      "text": "Customer data is encrypted at rest using AES-256 and in transit using TLS 1.3.",
+      "status": "review_required",
+      "evidence": [{ "source_uri": "policy://security/encryption", "source_digest": "6aa097...", ... }],
+      "reasons": ["sensitive_question"]
+    }, ...
+  ],
+  "metrics": { "answers": 3, "auto_answer_rate": 0.3333..., "review_rate": 0.6666..., "evidence_coverage": 1.0, "unanswerable_rate": 0.0 },
+  "export": { "format": "json", "answered": 1, "review_required": 2, "unanswerable": 0, ... },
+  "output": "demo-run/completed.json",
+  "audit_events": 10
+}
+audit chain valid
+```
+
+The demo imports a sample questionnaire into `./demo-run/claimseal.db`, drafts extractive answers, records simulated approvals as `demo-reviewer`, writes `demo-run/completed.json`, and verifies the hash-linked audit chain (exit `0`).
+
+## From spreadsheet to sealed export
 
 <p align="center">
   <picture>
@@ -20,79 +64,45 @@ A questionnaire answer can cite the wrong product’s policy, retain an approval
   </picture>
 </p>
 
-## Run the local demo
+- **Fingerprint inputs & sources:** Hashes imported questionnaires and tracks each approved source by owner, version, classification, freshness, and product/region applicability.
+- **Excerpt-only drafting:** Deterministic lexical retrieval assigns explicit states (`answered`, `review_required`, `unanswerable`, `stale`, `conflict`). Missing evidence returns `unanswerable`.
+- **Digest-bound review & revalidation:** Approvals, rejections, and excerpt-backed edits lock to exact answer and evidence digests. When a source changes, `impact-scan` and `revalidate` flag impacted rows—old approvals never carry onto a new digest.
+- **Export gates & audit:** Export rechecks state, review binding, freshness, and source identity, neutralizes spreadsheet formulas, refuses overwrite, and logs transactions to a hash-linked local SQLite audit chain.
 
-```bash
-python -m pip install claimseal
-NO_COLOR=1 TERM=dumb claimseal demo |
-  grep -E '"(evidence_coverage|unanswerable|audit_events)":'
-```
+## Format support
 
-```text
-    "evidence_coverage": 1.0,
-    "unanswerable": 0,
-  "audit_events": 10
-```
-
-The demo creates a questionnaire, SQLite database, and completed export in a temporary directory. It uses deterministic extractive drafting and automatically records sensitive-answer approvals as `demo-reviewer`. Those are simulated demonstration reviews, not authenticated human approvals. No API key, network call, or LLM is required.
-
-## Where the controls sit
-
-| Capability | Implemented boundary |
+| Input | Export behavior |
 | --- | --- |
-| Questionnaire import | XLSX, DOCX, CSV, JSON, Markdown, and text-extractable PDF with bounded parsing and source fingerprints |
-| Evidence registry | Approval, owner, version, classification, freshness, applicability, and content/provenance identities |
-| Retrieval and drafting | Deterministic lexical retrieval and extractive evidence-only answers |
-| Claim policy | `answered`, `review_required`, `unanswerable`, `stale`, and `conflict` states |
-| Review | Approval, rejection, or edited text bound to the exact answer/evidence digest; edited text must reuse a complete evidence excerpt |
-| Export | Rechecks answer state, review binding, evidence validity, and source identity; neutralizes spreadsheet formulas and refuses overwrite |
-| Source changes | Impact scanning and identity-preserving revalidation; old reviews remain historical and cannot authorize a new digest |
-| Persistence and audit | Single-node SQLite or in-memory storage, transactional state/audit writes, and a hash-linked local audit chain |
+| XLSX / CSV | Writes to exact target cells and neutralizes formula-like strings. |
+| DOCX | Appends answers at recorded paragraph or table locations. |
+| JSON / Markdown / text PDF | Emits a JSON claim ledger without modifying the source file. |
 
-Retrieval and claim-shape checks are conservative heuristics, not semantic entailment or proof that a statement is true. Governance metrics describe local workflow state; they do not measure labor savings, answer accuracy, or customer outcomes.
+OCR and macro-enabled Office files are not supported.
 
 ## CLI
 
 | Command | Purpose |
 | --- | --- |
-| `claimseal demo` | Run the self-contained local demonstration. |
-| `claimseal ingest-source` | Ingest one local UTF-8 evidence source into the registry. |
-| `claimseal ingest-github-source` | Read one exact GitHub file and pin it to an immutable commit; requires the `github` extra and `CLAIMSEAL_GITHUB_TOKEN`. |
-| `claimseal process` | Import a questionnaire, draft answers, and attempt export; unresolved export returns `2`. |
-| `claimseal review-answer` | Record a review decision for one answer snapshot. |
-| `claimseal export` | Re-run export gates and create the requested output. |
-| `claimseal impact-scan` | Report evidence changes that affect existing answers. |
-| `claimseal revalidate` | Revalidate impacted answers and require fresh review where needed. |
-| `claimseal governance-metrics` | Print metrics derived from current persisted state. |
-| `claimseal verify-audit` | Verify the local audit chain. |
-| `claimseal serve` | Start the optional evaluation API; install the `web` extra. |
-| `claimseal --version` | Print the installed version. |
+| `claimseal demo` | Run the offline demonstration (`--directory` to persist files). |
+| `claimseal ingest-source` | Register one local UTF-8 evidence source. |
+| `claimseal ingest-github-source` | Pin one exact GitHub file at an immutable commit (`github` extra + `CLAIMSEAL_GITHUB_TOKEN`). |
+| `claimseal process` | Import, draft, and attempt export (unresolved export exits `2`). |
+| `claimseal review-answer` | Record an approval, rejection, or excerpt-backed edit for an answer snapshot. |
+| `claimseal export` | Re-run export gates and write the output artifact. |
+| `claimseal impact-scan` / `revalidate` | Find answers impacted by changed sources and require fresh review. |
+| `claimseal governance-metrics` / `verify-audit` | Print persisted workflow metrics or verify the SQLite hash chain. |
+| `claimseal serve` | Start the optional local evaluation API (`web` extra). |
 
-Use `claimseal COMMAND --help` for required arguments and options.
-
-## Format behavior
-
-| Input | Output behavior |
-| --- | --- |
-| XLSX | Writes to exact writable worksheet targets and neutralizes formula-like cells. |
-| DOCX | Appends answers at recorded paragraph or table locations. |
-| CSV | Writes adjacent answer cells with formula neutralization. |
-| JSON | Emits a JSON claim ledger. |
-| Markdown | Emits a JSON claim ledger rather than modifying the source. |
-| PDF | Accepts text-extractable input and emits a JSON claim ledger. |
-
-No OCR or macro-enabled Office support is included. PDF parsing is bounded but is not a malware sandbox.
-
-## Scope and evidence
-
-`0.1.0rc2` is a release candidate for local evaluation and external review, not deployment as an unauthenticated hosted service. Reviewer names are caller-supplied labels. The audit chain is local and hash-linked, not externally anchored proof. SQLite and exported files do not share a distributed transaction. The optional API does not supply production authentication, authorization, tenancy, rate limiting, or DLP.
-
-The optional GitHub connector reads one exact file at a pinned commit; it does not search repositories or write to them. Its checked-in smoke evidence does not establish arbitrary organization credentials, SSO, proxies, or production reachability. Synthetic adversarial results remain regression evidence, not customer accuracy or production-safety measurements.
-
-See [limitations](docs/limitations.md), the [security model](docs/security-model.md), and [format support](docs/formats.md) before integrating beyond the local workflow.
+Run `claimseal COMMAND --help` for arguments and flags.
 
 ## Documentation
 
-[Architecture](docs/architecture.md) · [Compatibility](docs/compatibility.md) · [Revalidation and metrics](docs/revalidation-and-metrics.md) · [GitHub connector](docs/integrations/github.md) · [Release validation](docs/audits/0.1.0rc2.md)
+[Architecture](docs/architecture.md) · [Format support](docs/formats.md) · [Revalidation and metrics](docs/revalidation-and-metrics.md) · [GitHub connector](docs/integrations/github.md) · [Security model](docs/security-model.md) · [Limitations](docs/limitations.md) · [Release validation](docs/audits/0.1.0rc2.md)
 
-Part of the [TensorScholar](https://github.com/TensorScholar) deterministic governance stack. Licensed under [Apache-2.0](LICENSE).
+## Current Scope
+
+`0.1.0rc2` is a release candidate for local evaluation, not an unauthenticated hosted service. Reviewer names are caller-supplied labels, the hash-linked audit chain is local (not externally anchored), SQLite and exported files do not share a distributed transaction, and the optional `serve` API omits production auth, tenancy, rate limiting, and DLP.
+
+Lexical retrieval and claim checks are conservative heuristics rather than semantic entailment proofs, PDF parsing is bounded rather than a malware sandbox, and the optional GitHub connector reads one pinned commit of a single file. See [limitations](docs/limitations.md) and the [security model](docs/security-model.md).
+
+Part of the [TensorScholar](https://github.com/TensorScholar) stack. Licensed under [Apache-2.0](LICENSE).
